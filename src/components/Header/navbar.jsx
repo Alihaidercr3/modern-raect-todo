@@ -24,6 +24,15 @@ const {isAuth,handleLogout} = useAuth()
         
           <form className="hidden md:block">
             {!isAuth ? (
+              <>   <button
+                  type="button"
+                  className="mr-2 px-3 py-1.5 rounded-lg text-gray-800 text-sm font-semibold transition duration-300 ease-out transform 
+                     bg-linear-to-br from-gray-100 to-gray-300 shadow-md shadow-gray-400/50 
+                     hover:scale-[1.05] hover:shadow-lg hover:from-gray-200 hover:to-gray-400 active:scale-[0.98] focus:ring-2 focus:ring-gray-400"
+                  onClick={() => navigate("/auth/register")}
+                >
+                  Register
+                </button>
               <button
                 type="button"
                 onClick={() => navigate("/auth/login")}
@@ -33,6 +42,9 @@ const {isAuth,handleLogout} = useAuth()
               >
                 Login
               </button>
+             
+              </>
+            
             ) : (
               <>
                 <button

@@ -4,22 +4,26 @@ const intialState= {isAuth:false ,user:{}};
 const AuthContext = ({children}) => {
     const [isAppLoading, setIsAppLoading] = useState(true);
     const [state,setState]= useState(intialState);
-    const user = {name:"Ali",email :"Alihaider@gmail.com",uid:"12345"}
     const readProfile =()   =>{ 
-        setState({isAuth:true,user})
-       
+      const user = JSON.parse(localStorage.getItem("user"));
+      if (user) {
+          setState({isAuth:true,user});
+      }
         setTimeout(() => {
            setIsAppLoading (false);
-        }, 3000);
+        }, 1500);
     }
     useEffect (()=>{
         readProfile();
     },[])
     const handleLogout = () => {
-        setState(intialState);
+      localStorage.removeItem("user");
+        
+      setState(intialState);
+
     }
   return (
-    <Auth.Provider value={{...state ,isAppLoading, handleLogout}}>
+    <Auth.Provider value={{...state ,isAppLoading, handleLogout, dispatch:setState}}>
       {children}
     </Auth.Provider>
   )

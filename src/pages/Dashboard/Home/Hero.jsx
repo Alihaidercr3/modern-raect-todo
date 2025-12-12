@@ -1,4 +1,5 @@
 import { Row, Col, Typography } from 'antd';
+import { useAuth } from '../../../context/Auth';
 const { Title } = Typography;
 
 const Hero = () => {
@@ -7,7 +8,8 @@ const Hero = () => {
       <div className="container mx-auto">
         <Row>
           <Col span={24}>
-            <Title className="text-center">Hero section</Title>
+            <Title level={1} className="text-center">Hero section</Title>
+            
           </Col>
         </Row>
       </div>
@@ -15,4 +17,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+export default Hero;   
