@@ -30,7 +30,7 @@ const Login = () => {
        setState(initialState);
        dispatch({isAuth:true,user});
        navigate("/");
-       window.notify.success("Success", "Account created successfully");
+       window.notify.success("Logged In", "Log In successfully");
     }, 500);
   }
 
